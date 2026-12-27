@@ -144,7 +144,7 @@ const about: About = {
       {
         company: "York University",
         timeframe: "Jan 2025 – Apr 2025",
-        role: "Interactive Web Developer — HarmonicHue",
+        role: "Interactive Web Developer — Harmonic Hue",
         link: "https://editor.p5js.org/Radinm/full/glotI8Lcx",
         achievements: [
           "Built an interactive web application using JavaScript, HTML, CSS, and p5.js to generate personalized music-based experiences.",
@@ -154,7 +154,7 @@ const about: About = {
         images: [
           {
             src: "/images/projects/hh1.png",
-            alt: "HarmonicHue screenshot",
+            alt: "Harmonic Hue screenshot",
             width: 320,
             height: 180,
           },
