@@ -1,0 +1,94 @@
+/* Headings sit in the left column, with their text beside them */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(24px, 4vw, 72px);
+  padding: clamp(56px, 8vw, 112px) var(--pt-gutter) clamp(32px, 4vw, 56px);
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+
+  > * {
+    grid-column: 2;
+    max-width: 62ch;
+  }
+
+  > h2 {
+    grid-column: 1;
+    margin: 0;
+    font-family: var(--pt-display), sans-serif;
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+    font-weight: 800;
+    font-stretch: 92%;
+    line-height: 1.1;
+  }
+
+  > p,
+  > ul,
+  > ol {
+    margin: 0 0 clamp(36px, 4vw, 64px);
+    text-wrap: pretty;
+  }
+
+  > ul,
+  > ol {
+    padding: 0 0 0 1.1em;
+
+    li + li {
+      margin-top: 0.5em;
+    }
+
+    li::marker {
+      color: var(--pt-accent);
+    }
+  }
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(40px, 6vw, 88px) var(--pt-gutter);
+  background: var(--room-bg);
+  color: var(--room-ink);
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  text-decoration: none;
+
+  &:hover .nextTitle,
+  &:focus-visible .nextTitle {
+    font-stretch: 122%;
+  }
+
+  &.next.next:focus-visible {
+    outline: 4px solid var(--room-ink);
+    outline-offset: -8px;
+  }
+}
+
+.nextTitle {
+  font-family: var(--pt-display), sans-serif;
+  font-size: clamp(2.6rem, 7.4vw, 7.6rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 0.95;
+  transition: font-stretch 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+
+    > *,
+    > h2 {
+      grid-column: 1;
+    }
+
+    > h2 {
+      margin-bottom: 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextTitle {
+    transition: none;
+  }
+}

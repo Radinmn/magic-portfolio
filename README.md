@@ -38,7 +38,29 @@ src/resources/content.js
 Add a new .mdx file to src/app/blog/posts or src/app/work/projects
 ```
 
+## Themes
+
+The site has two themes, Classic and Playtest. They share the same content and look completely different.
+
+Open `/themes` to manage them:
+- **Preview** shows a theme in your browser only. Visitors keep seeing the live one.
+- **Publish** changes the live theme. While running on your computer it updates `src/themes/live-theme.json`, which you then commit and push. On the deployed site it opens that file on GitHub for you to edit.
+
+To add a theme, copy a folder in `src/themes`, then list it in `src/themes/config.ts` and `src/themes/index.ts`.
+
+A new project works in both themes straight away. To give it its own colours and toy in Playtest, add it to `src/themes/playtest/rooms.tsx`.
+
 Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js v18.17+.
+
+## Duck Hunt
+
+`/play/duck-hunt` is a mouse version of the Unity game. It comes from a copy of the project, `DuckHuntWeb`, so the VR project stays as it is.
+
+To update it, close `DuckHuntWeb` in Unity, then:
+1. Build the scene and the game with `Unity.exe -batchmode -projectPath <DuckHuntWeb> -buildTarget WebGL -executeMethod WebBuild.SceneAndBuild -quit`. This remakes the web scene, so change `Assets/Editor/WebTools/WebSceneBuilder.cs` and not the scene itself.
+2. Put it on the site with `node scripts/pack-duck-hunt.mjs <DuckHuntWeb>/WebBuild/duck-hunt`.
+
+The page around the game is in `src/components/duck-hunt`.
 
 ## Documentation
 
@@ -88,4 +110,4 @@ See `LICENSE.txt` for more information.
 
 ## Deploy with Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&project-name=portfolio&repository-name=portfolio&redirect-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&demo-title=Magic%20Portfolio&demo-description=Showcase%20your%20designers%20or%20developer%20portfolio&demo-url=https%3A%2F%2Fdemo.magic-portfolio.com&demo-image=%2F%2Fraw.githubusercontent.com%2Fonce-ui-system%2Fmagic-portfolio%2Fmain%2Fpublic%2Fimages%2Fog%2Fhome.png)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&project-name=portfolio&repository-name=portfolio&redirect-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&demo-title=Magic%20Portfolio&demo-description=Showcase%20your%20designers%20or%20developer%20portfolio&demo-url=https%3A%2F%2Fdemo.magic-portfolio.com&demo-image=%2F%2Fraw.githubusercontent.com%2Fonce-ui-system%2Fmagic-portfolio%2Fmain%2Fpublic%2Fimages%2Fog%2Fhome.png)

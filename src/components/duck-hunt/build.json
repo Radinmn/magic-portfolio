@@ -1,0 +1,8 @@
+{
+  "folder": "/games/duck-hunt-9cc5b93fda",
+  "loader": "loader.js",
+  "data": ["data-1.bin", "data-2.bin"],
+  "framework": ["framework-1.bin"],
+  "code": ["code-1.bin"],
+  "bytes": 63631595
+}

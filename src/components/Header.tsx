@@ -72,8 +72,14 @@ export const Header = () => {
           position: "fixed",
         }}
       >
-        <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
-          Toronto, Canada
+        <Row
+          paddingLeft="12"
+          fillWidth
+          vertical="center"
+          textVariant="body-default-s"
+          s={{ hide: true }}
+        >
+          {display.location && person.displayLocation}
         </Row>
         <Row fillWidth horizontal="center">
           <Row
@@ -87,7 +93,12 @@ export const Header = () => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
+                <ToggleButton
+                  prefixIcon="home"
+                  href="/"
+                  selected={pathname === "/"}
+                  aria-label="Home"
+                />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {routes["/work"] && (
@@ -104,6 +115,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="grid"
                       href="/work"
+                      aria-label={work.label}
                       selected={pathname.startsWith("/work")}
                     />
                   </Row>
@@ -123,6 +135,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="person"
                       href="/about"
+                      aria-label={about.label}
                       selected={pathname === "/about"}
                     />
                   </Row>
@@ -175,7 +188,7 @@ export const Header = () => {
             </Row>
           </Row>
         </Row>
-        <Flex fillWidth horizontal="end" vertical="center">
+        <Flex fillWidth horizontal="end" vertical="center" s={{ hide: true }}>
           <Flex
             paddingRight="12"
             horizontal="end"

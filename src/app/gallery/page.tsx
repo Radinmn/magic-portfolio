@@ -1,18 +1,14 @@
-import { Flex, Meta, Schema } from "@once-ui-system/core";
+import { Flex, Schema } from "@once-ui-system/core";
 import GalleryView from "@/components/gallery/GalleryView";
 import { baseURL, gallery, person } from "@/resources";
+import { pageMetadata } from "@/utils/metadata";
+import { requireRoute } from "@/utils/requireRoute";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: gallery.title,
-    description: gallery.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(gallery.title)}`,
-    path: gallery.path,
-  });
-}
+export const metadata = pageMetadata(gallery);
 
 export default function Gallery() {
+  requireRoute("/gallery");
+
   return (
     <Flex maxWidth="l">
       <Schema

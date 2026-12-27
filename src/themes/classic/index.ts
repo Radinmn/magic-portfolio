@@ -1,0 +1,6 @@
+export { About } from "./About";
+export { Home } from "./Home";
+export { NotFound } from "./NotFound";
+export { Project } from "./Project";
+export { Shell } from "./Shell";
+export { Work } from "./Work";

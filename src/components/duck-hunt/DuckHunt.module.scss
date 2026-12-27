@@ -1,0 +1,430 @@
+/* The stage is a window into the game, so its colours are the game's and don't follow the site theme. */
+.stage {
+  --amber: #ffb847;
+  --dusk: #15110f;
+  position: relative;
+  container-type: size;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 112px);
+  min-height: min(560px, calc(100svh - 112px));
+  border-radius: var(--stage-radius, 0);
+  background: var(--dusk);
+  color: #fff;
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  user-select: none;
+
+  &:fullscreen {
+    max-height: none;
+    border-radius: 0;
+  }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+
+  .stage[data-phase="playing"] & {
+    cursor: none;
+  }
+}
+
+.poster {
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  padding: clamp(20px, 5vw, 80px);
+  background: linear-gradient(90deg, rgb(21 17 15 / 82%) 0%, rgb(21 17 15 / 52%) 38%, transparent 72%);
+
+  .stage[data-phase="paused"] &,
+  .stage[data-phase="over"] & {
+    background: rgb(21 17 15 / 66%);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(100%, 420px);
+  margin: auto 0;
+  outline: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--hud), sans-serif;
+  font-size: clamp(3.4rem, 8.4vw, 7rem);
+  font-weight: 600;
+  line-height: 0.82;
+}
+
+.lead {
+  max-width: 30ch;
+  margin: 10px 0 0;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.9375rem;
+}
+
+.onComputer {
+  margin-top: 28px;
+}
+
+.onPhone {
+  display: none;
+  margin: 24px 0 0;
+  font-weight: 600;
+}
+
+.primary,
+.secondary,
+.corner {
+  min-height: 48px;
+  padding: 4px 26px 0;
+  border: 2px solid var(--amber);
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--dusk);
+  font-family: var(--hud), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #fff;
+    background: #fff;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+}
+
+.secondary,
+.corner {
+  border-color: rgb(255 255 255 / 70%);
+  background: rgb(21 17 15 / 45%);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    color: var(--dusk);
+  }
+}
+
+.lead + .primary {
+  margin-top: 24px;
+}
+
+.corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-height: 44px;
+  padding: 3px 18px 0;
+  font-size: 1.3rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.weapons {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.weapon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 18px 8px;
+  border: 0;
+  border-left: 5px solid var(--amber);
+  border-radius: 0 4px 4px 0;
+  background: rgb(21 17 15 / 72%);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.15s;
+
+  &:hover {
+    padding-left: 28px;
+    background: var(--amber);
+    color: var(--dusk);
+  }
+}
+
+.weaponName {
+  font-family: var(--hud), sans-serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.weaponHint {
+  font-size: 0.9375rem;
+}
+
+.options {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-top: 22px;
+
+  input {
+    accent-color: var(--amber);
+  }
+}
+
+.weather {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 4px;
+    padding: 0;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 4px;
+    background: rgb(21 17 15 / 45%);
+  }
+
+  input:checked + span {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: var(--dusk);
+    font-weight: 600;
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.slider,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.slider {
+  span {
+    flex: 0 0 104px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    cursor: pointer;
+  }
+}
+
+.check {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  cursor: pointer;
+
+  span {
+    flex: 0 0 104px;
+  }
+
+  input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    cursor: pointer;
+  }
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  margin-top: 26px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 28%);
+  appearance: none;
+
+  &::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  &::-webkit-progress-value {
+    background: var(--amber);
+    transition: inline-size 0.2s;
+  }
+
+  &::-moz-progress-bar {
+    background: var(--amber);
+  }
+}
+
+.hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: rgb(21 17 15 / 62%);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: hint 9s forwards;
+  pointer-events: none;
+
+  kbd {
+    color: var(--amber);
+    font: inherit;
+    font-weight: 600;
+
+    &:not(:first-child) {
+      margin-left: 14px;
+    }
+  }
+}
+
+@keyframes hint {
+  0%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.stage :is(button, input):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .onComputer {
+    display: none;
+  }
+
+  .onPhone {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage {
+    aspect-ratio: auto;
+    height: min(560px, calc(100svh - 112px));
+  }
+
+  .overlay {
+    align-items: flex-end;
+    background: linear-gradient(0deg, rgb(21 17 15 / 88%) 0%, rgb(21 17 15 / 40%) 70%, transparent);
+  }
+}
+
+/* Not much height (a laptop with a small window): the menu's options go next to the weapons */
+@container (max-height: 640px) and (min-width: 700px) {
+  .overlay {
+    padding-block: 24px;
+  }
+
+  .stage[data-phase="menu"] .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 360px);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 56px;
+    width: auto;
+  }
+
+  .title {
+    font-size: 5.4rem;
+    white-space: nowrap;
+  }
+
+  .stage[data-phase="menu"] :is(.title, .lead, .weapons) {
+    grid-column: 1;
+  }
+
+  .stage[data-phase="menu"] .options {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-self: end;
+    margin: 0;
+  }
+
+  .stage[data-phase="menu"] .overlay {
+    background: linear-gradient(90deg, rgb(21 17 15 / 82%) 0%, rgb(21 17 15 / 58%) 65%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weapon {
+    transition: none;
+  }
+}

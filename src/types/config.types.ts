@@ -1,4 +1,4 @@
-import {
+import type {
   BorderStyle,
   ChartMode,
   ChartVariant,
@@ -11,7 +11,7 @@ import {
   Theme,
   TransitionStyle,
 } from "@once-ui-system/core";
-import { NextFontWithVariable } from "next/dist/compiled/@next/font";
+import type { NextFontWithVariable } from "next/dist/compiled/@next/font";
 
 /**
  * Display configuration for UI elements.
@@ -139,13 +139,9 @@ export type SchemaConfig = {
 };
 
 /**
- * Social links for organization.
+ * Social profile links, by platform name.
  */
-export type SameAsConfig = {
-  threads: string;
-  linkedin: string;
-  discord: string;
-};
+export type SameAsConfig = Record<string, string>;
 
 /**
  * Social sharing configuration for blog posts.

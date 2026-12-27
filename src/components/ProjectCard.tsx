@@ -9,7 +9,8 @@ import {
   SmartLink,
   Text,
 } from "@once-ui-system/core";
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { getOverview, getWhyItStandsOut, getWorkPoints } from "@/utils/sections";
 
 interface ProjectCardProps {
   images: string[];
@@ -17,61 +18,28 @@ interface ProjectCardProps {
   content: string;
   description: string;
   avatars: { src: string }[];
-  link: string;
+  /** The project's own page on this site */
+  href: string;
+  /** Where the project can be played, if it is online */
   playLink?: string;
   postTags?: string[];
   compact?: boolean;
-  priority?: boolean; // ✅ ADD THIS
+  /** Load the first image straight away, for cards near the top of the page */
+  priority?: boolean;
 }
 
-const cleanInlineText = (text: string) => {
-  return text
-    .replace(/[#_*`>\[\]]/g, "")
-    .replace(/\((.*?)\)/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-};
-
-const extractSection = (content: string, heading: string) => {
-  const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(`##\\s+${escapedHeading}\\s*([\\s\\S]*?)(?=\\n##\\s+|$)`, "i");
-
-  const match = content.match(regex);
-  return match ? match[1].trim() : "";
-};
-
-const getOverview = (content: string) => cleanInlineText(extractSection(content, "Overview"));
-
-const getWhyItStandsOut = (content: string) =>
-  cleanInlineText(extractSection(content, "Why it stands out"));
-
-const getWorkPoints = (content: string) => {
-  const section = extractSection(content, "What I worked on");
-  if (!section) return [];
-
-  return section
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.startsWith("-"))
-    .map((line) => cleanInlineText(line.replace(/^-+\s*/, "")))
-    .slice(0, 4);
-};
-
 export const ProjectCard: React.FC<ProjectCardProps> = ({
-  
   images = [],
   title,
   content,
   description,
   avatars,
-  link,
+  href,
   playLink,
   postTags = [],
   compact = false,
+  priority = false,
 }) => {
-  const finalLink = playLink || link;
-
-  const hasImages = images.length > 0;
   const overview = compact ? "" : getOverview(content);
   const whyItStandsOut = compact ? "" : getWhyItStandsOut(content);
   const workPoints = compact ? [] : getWorkPoints(content);
@@ -82,35 +50,26 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     overview ||
     whyItStandsOut ||
     workPoints.length > 0 ||
-    finalLink ||
+    playLink ||
     postTags.length > 0;
 
   return (
-    <Column
-      fillWidth
-      gap="l"
-      paddingY="48"
-      style={
-        {
-          // borderBottom: "1px solid rgba(255,255,255,0.08)",
-        }
-      }
-    >
+    <Column fillWidth gap="l" paddingY="48">
       {/* CAROUSEL */}
       <Column
         style={{
           width: "100%",
-          maxWidth: "800px", // 🔥 controls image size
-          margin: "0 auto", // centers it
+          maxWidth: "800px",
+          margin: "0 auto",
           overflow: "hidden",
           borderRadius: "20px",
           position: "relative",
           aspectRatio: "16 / 9",
         }}
       >
-        {" "}
         <div style={{ height: "100%" }}>
           <Carousel
+            priority={priority}
             sizes="(max-width: 960px) 100vw, 960px"
             items={images.map((image) => ({
               slide: image,
@@ -132,7 +91,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             margin: 0,
           }}
         >
-          {title}
+          <Link href={href} style={{ color: "inherit" }}>
+            {title}
+          </Link>
         </Heading>
 
         {postTags.length > 0 && (
@@ -167,7 +128,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         )}
       </Column>
 
-      {/* META SECTIONS (PUT BACK BELOW) */}
+      {/* META SECTIONS */}
       {hasMeta && (
         <Column gap="20">
           {!compact && avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
@@ -178,8 +139,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               style={{
                 padding: "14px 16px",
                 borderRadius: "16px",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "var(--chip-fill)",
+                border: "1px solid var(--card-border)",
               }}
             >
               <Text
@@ -187,7 +148,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 style={{
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "rgba(120, 170, 255, 0.9)",
+                  color: "var(--card-label)",
                 }}
               >
                 Overview
@@ -205,8 +166,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               style={{
                 padding: "14px 16px",
                 borderRadius: "16px",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "var(--chip-fill)",
+                border: "1px solid var(--card-border)",
               }}
             >
               <Text
@@ -214,7 +175,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 style={{
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "rgba(120, 170, 255, 0.9)",
+                  color: "var(--card-label)",
                 }}
               >
                 What I worked on
@@ -223,7 +184,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <Column gap="8">
                 {workPoints.map((point) => (
                   <Flex key={point} gap="8">
-                    <Text style={{ color: "rgba(120, 170, 255, 0.9)" }}>✦</Text>
+                    <Text style={{ color: "var(--card-label)" }}>✦</Text>
                     <Text variant="body-default-s">{point}</Text>
                   </Flex>
                 ))}
@@ -246,7 +207,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 style={{
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "rgba(120, 170, 255, 0.9)",
+                  color: "var(--card-label)",
                 }}
               >
                 Why it stands out
@@ -256,8 +217,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </Column>
           )}
 
-          {finalLink && (
-            <SmartLink href={finalLink}>
+          {playLink && (
+            <SmartLink href={playLink}>
               <Flex
                 gap="8"
                 style={{

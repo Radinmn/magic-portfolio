@@ -1,0 +1,196 @@
+.toy {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 3px solid var(--room-ink);
+    outline-offset: -6px;
+  }
+}
+
+.aim {
+  cursor: crosshair;
+}
+
+.press {
+  cursor: pointer;
+}
+
+.pixel {
+  image-rendering: pixelated;
+}
+
+/* The strip under each toy */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 8px 20px;
+  min-height: 56px;
+  padding: 8px 12px 8px 20px;
+  background: var(--room-ink);
+  color: var(--room-bg);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.hint,
+.score {
+  margin: 0;
+}
+
+.hint {
+  font-weight: 600;
+}
+
+.score {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+}
+
+.control {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid currentcolor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 600 14px/1 var(--font-body), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--room-bg);
+    color: var(--room-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--room-bg);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* Harmonic Hue: the logo is the keyboard */
+.keys {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  container-type: inline-size;
+}
+
+.word {
+  display: flex;
+}
+
+.key {
+  padding: 0.12em 0.05em;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--key);
+  font-family: var(--pt-display), sans-serif;
+  font-size: min(12.6cqi, 7.5rem);
+  font-weight: 900;
+  font-stretch: var(--stretch);
+  line-height: 0.95;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    transform: translateY(-6%);
+  }
+
+  &:active,
+  &[data-on="true"] {
+    transform: translateY(5%) scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -2px;
+  }
+}
+
+/* Tweed: one real button over each plot */
+.plot {
+  position: absolute;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    box-shadow: inset 0 0 0 4px rgb(255 255 255 / 55%);
+  }
+
+  &:focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hud {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 10px 12px 10px 20px;
+  }
+
+  .hint {
+    grid-column: 1;
+  }
+
+  .score {
+    grid-row: 2;
+    grid-column: 1;
+    margin: 0;
+    text-align: left;
+  }
+
+  .controls {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+}

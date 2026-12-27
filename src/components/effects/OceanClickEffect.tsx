@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Ripple = {
   id: number;
@@ -11,22 +11,9 @@ type Ripple = {
 
 export default function OceanClickEffect() {
   const [ripples, setRipples] = useState<Ripple[]>([]);
-  // const [mouse, setMouse] = useState({ x: 0, y: 0, active: false });
 
   useEffect(() => {
     let idCounter = 0;
-
-    const handleMove = (e: MouseEvent) => {
-      // setMouse({
-        // x: e.clientX,
-        // y: e.clientY,
-        // active: true,
-      // });
-    };
-
-    const handleLeave = () => {
-      // setMouse((prev) => ({ ...prev, active: false }));
-    };
 
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -39,7 +26,8 @@ export default function OceanClickEffect() {
       ) {
         return;
       }
-      
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const id = idCounter++;
       const seed = Math.random();
@@ -59,25 +47,12 @@ export default function OceanClickEffect() {
       }, 3200);
     };
 
-    window.addEventListener("mousemove", handleMove);
-    window.addEventListener("mouseleave", handleLeave);
     window.addEventListener("click", handleClick);
 
     return () => {
-      window.removeEventListener("mousemove", handleMove);
-      window.removeEventListener("mouseleave", handleLeave);
       window.removeEventListener("click", handleClick);
     };
   }, []);
-
-  // const ambientStyle = useMemo(
-  //   () => ({
-  //     left: mouse.x,
-  //     top: mouse.y,
-  //     opacity: mouse.active ? 1 : 0,
-  //   }),
-  //   [mouse],
-  // );
 
   return (
     <div
@@ -91,11 +66,6 @@ export default function OceanClickEffect() {
       }}
     >
       <div className="ocean-caustics" />
-
-      <div
-        className="cursor-ambient"
-        // style={ambientStyle}
-      />
 
       {ripples.map((ripple) => (
         <RippleEffect key={ripple.id} ripple={ripple} />
@@ -115,17 +85,10 @@ export default function OceanClickEffect() {
           transform: translateZ(0);
         }
 
-        .cursor-ambient {
-          position: absolute;
-          width: 360px;
-          height: 360px;
-          transform: translate(-50%, -50%);
-          border-radius: 9999px;
-          background:
-            radial-gradient(circle, rgba(90, 170, 255, 0.10) 0%, rgba(90, 170, 255, 0.05) 28%, rgba(90, 170, 255, 0.018) 48%, rgba(90, 170, 255, 0) 72%);
-          filter: blur(30px);
-          transition: opacity 220ms ease;
-          will-change: transform, opacity;
+        @media (prefers-reduced-motion: reduce) {
+          .ocean-caustics {
+            animation: none;
+          }
         }
 
         @keyframes causticDrift {

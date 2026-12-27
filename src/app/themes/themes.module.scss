@@ -1,0 +1,124 @@
+.page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  color: var(--neutral-on-background-strong);
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 650;
+    line-height: 1.15;
+  }
+}
+
+.lead {
+  margin: 8px 0 32px;
+  color: var(--neutral-on-background-medium);
+}
+
+.list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.theme {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  overflow: hidden;
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: 14px;
+  background: var(--neutral-background-weak, var(--page-background));
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+
+  img {
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 650;
+  }
+}
+
+.live {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #1c7a4a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.main,
+.plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--neutral-on-background-strong);
+  border-radius: 8px;
+  font: 600 15px/1 var(--font-body), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.main {
+  background: var(--neutral-on-background-strong);
+  color: var(--page-background);
+}
+
+.plain {
+  background: transparent;
+  color: var(--neutral-on-background-strong);
+}
+
+.main:focus-visible,
+.plain:focus-visible {
+  outline: 3px solid var(--brand-solid-strong, #1f6feb);
+  outline-offset: 3px;
+}
+
+.help {
+  color: var(--neutral-on-background-medium);
+  font-size: 14px;
+}
+
+.list + .help {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .theme {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

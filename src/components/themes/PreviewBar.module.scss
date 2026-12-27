@@ -1,0 +1,91 @@
+.bar {
+  position: fixed;
+  z-index: 50;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 18px;
+  border-radius: 12px;
+  background: #1a1c20;
+  color: #f4f5f7;
+  font: 500 14px/1.3 var(--font-body), sans-serif;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 14%), 0 12px 32px rgb(0 0 0 / 35%);
+}
+
+.text {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.note {
+  margin-left: 10px;
+  color: #a9aeb8;
+}
+
+.link {
+  color: #f4f5f7;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.exit {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #f4f5f7;
+  color: #1a1c20;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: #fff;
+  }
+}
+
+.link:focus-visible,
+.exit:focus-visible {
+  outline: 2px solid #7db4ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  /* The Classic menu sits at the bottom on phones, so the bar goes to the top */
+  .bar {
+    top: 8px;
+    bottom: auto;
+    gap: 12px;
+    padding-left: 14px;
+    font-size: 13px;
+  }
+
+  .note {
+    display: none;
+  }
+}
+
+/* Playtest keeps its menu at the top on phones, so there the bar stays at the bottom */
+@media (max-width: 768px) {
+  :global([data-site-theme="playtest"]) .bar {
+    top: auto;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .bar {
+    gap: 8px;
+    padding: 6px 6px 6px 12px;
+    font-size: 12px;
+  }
+
+  .exit {
+    padding: 9px 10px;
+  }
+}

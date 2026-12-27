@@ -1,4 +1,4 @@
-import { getPosts } from "@/utils/utils";
+import { getProjects } from "@/utils/projects";
 import { Column, Row } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
 
@@ -9,19 +9,15 @@ interface ProjectsProps {
 }
 
 export function Projects({ range, exclude, compact = false }: ProjectsProps) {
-  let allProjects = getPosts(["src", "app", "work", "projects"]);
+  let allProjects = getProjects();
 
   if (exclude && exclude.length > 0) {
     allProjects = allProjects.filter((post) => !exclude.includes(post.slug));
   }
 
-  const sortedProjects = allProjects.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
-  });
-
   const displayedProjects = range
-    ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
-    : sortedProjects;
+    ? allProjects.slice(range[0] - 1, range[1] ?? allProjects.length)
+    : allProjects;
 
   if (compact) {
     return (
@@ -54,7 +50,7 @@ export function Projects({ range, exclude, compact = false }: ProjectsProps) {
               description={post.metadata.summary}
               content={post.content}
               avatars={[]}
-              link={post.metadata.link || ""}
+              href={`/work/${post.slug}`}
               playLink={post.metadata.link || ""}
               postTags={post.metadata.tags || []}
               compact
@@ -76,7 +72,7 @@ export function Projects({ range, exclude, compact = false }: ProjectsProps) {
           description={post.metadata.summary}
           content={post.content}
           avatars={[]}
-          link={post.metadata.link || ""}
+          href={`/work/${post.slug}`}
           playLink={post.metadata.link || ""}
           postTags={post.metadata.tags || []}
         />

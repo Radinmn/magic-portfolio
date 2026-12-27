@@ -1,0 +1,143 @@
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: min(calc(100svh - 64px), 820px);
+  background: var(--room-bg);
+  color: var(--room-ink);
+  scroll-margin-top: 64px;
+
+  &[data-flipped="true"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+
+    .info {
+      order: 2;
+    }
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(40px, 5vw, 88px) var(--pt-gutter);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--pt-display), sans-serif;
+  font-size: clamp(2.6rem, 5.4vw, 5.6rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 34ch;
+  margin: 20px 0 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 440px;
+  margin: 32px 0 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+  }
+
+  dt {
+    opacity: 0.86;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 2px solid var(--room-button);
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.primary {
+  background: var(--room-button);
+  color: var(--room-button-ink);
+
+  &:hover {
+    background: transparent;
+    color: var(--room-ink);
+  }
+}
+
+.secondary {
+  border-color: var(--room-ink);
+  color: var(--room-ink);
+
+  &:hover {
+    background: var(--room-ink);
+    color: var(--room-bg);
+  }
+}
+
+.primary.primary:focus-visible,
+.secondary.secondary:focus-visible {
+  outline-color: var(--room-ink);
+}
+
+.stage {
+  position: relative;
+  min-height: 480px;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 960px) {
+  .room,
+  .room[data-flipped="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+
+    .info {
+      order: 0;
+    }
+  }
+
+  .info {
+    padding: 48px var(--pt-gutter) 36px;
+  }
+
+  .title {
+    font-size: clamp(2.7rem, 12.5vw, 4.6rem);
+  }
+
+  .stage {
+    min-height: min(74svh, 460px);
+  }
+}

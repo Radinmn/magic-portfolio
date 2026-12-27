@@ -105,7 +105,7 @@ const about: About = {
         company: "Personal Project",
         timeframe: "Mar 2025 – Present",
         role: "Unity Developer — Duck Hunt VR",
-        link: "",
+        link: "/play/duck-hunt",
         achievements: [
           "Developed a VR game in Unity and C#, implementing physics-based shooting mechanics and real-time interactions for immersive gameplay.",
           "Integrated motion controller input and spatial audio to create responsive and engaging player feedback.",

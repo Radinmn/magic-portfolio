@@ -1,4 +1,4 @@
-import { IconType } from "react-icons";
+import type { IconType } from "react-icons";
 
 import {
   HiArrowUpRight,
@@ -12,6 +12,10 @@ import {
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
+  HiOutlineCommandLine,
+  HiOutlineCpuChip,
+  HiOutlineWrenchScrewdriver,
+  HiOutlineTableCells,
 } from "react-icons/hi2";
 
 import {
@@ -23,13 +27,40 @@ import {
 } from "react-icons/pi";
 
 import {
+  SiBlender,
+  SiCplusplus,
+  SiCss3,
+  SiFigma,
+  SiGit,
+  SiHtml5,
   SiJavascript,
   SiNextdotjs,
-  SiFigma,
+  SiNodedotjs,
+  SiPython,
+  SiReact,
   SiSupabase,
+  SiTypescript,
+  SiUnity,
 } from "react-icons/si";
 
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
+import { BsHeadsetVr } from "react-icons/bs";
+import { TbBrandCSharp } from "react-icons/tb";
+
+import {
+  FaJava,
+  FaDiscord,
+  FaGithub,
+  FaLinkedin,
+  FaX,
+  FaThreads,
+  FaInstagram,
+  FaXTwitter,
+  FaFacebook,
+  FaPinterest,
+  FaWhatsapp,
+  FaReddit,
+  FaTelegram,
+} from "react-icons/fa6";
 
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
@@ -55,6 +86,23 @@ export const iconLibrary: Record<string, IconType> = {
   document: HiOutlineDocument,
   rocket: HiOutlineRocketLaunch,
   javascript: SiJavascript,
+  typescript: SiTypescript,
+  python: SiPython,
+  csharp: TbBrandCSharp,
+  cplusplus: SiCplusplus,
+  java: FaJava,
+  terminal: HiOutlineCommandLine,
+  unity: SiUnity,
+  vr: BsHeadsetVr,
+  cpu: HiOutlineCpuChip,
+  blender: SiBlender,
+  tool: HiOutlineWrenchScrewdriver,
+  table: HiOutlineTableCells,
+  html: SiHtml5,
+  css: SiCss3,
+  react: SiReact,
+  nodejs: SiNodedotjs,
+  git: SiGit,
   nextjs: SiNextdotjs,
   supabase: SiSupabase,
   figma: SiFigma,

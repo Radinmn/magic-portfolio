@@ -4,4 +4,9 @@
     .mobile {
         text-align: center;
     }
+
+    /* Leaves room for the menu, which sits at the bottom of the screen on phones */
+    .footer.footer {
+        padding-bottom: 7rem;
+    }
 }

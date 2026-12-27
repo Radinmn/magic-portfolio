@@ -1,0 +1,39 @@
+.holder {
+  display: block;
+  container-type: inline-size;
+  /* Until the font has loaded the letters can be too wide: they must never make the page scroll sideways */
+  overflow-x: clip;
+}
+
+/* The size comes from the longest line, so the letters start out a little condensed */
+.text {
+  position: relative;
+  display: block;
+  font-family: var(--pt-display), sans-serif;
+  font-size: min(calc(205cqi / var(--longest)), max(19svh, 96px));
+  font-weight: 800;
+  font-stretch: 78%;
+  font-kerning: none;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+
+  > span {
+    display: inline-block;
+  }
+}
+
+.ruler {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+
+  > span {
+    display: inline-block;
+  }
+}

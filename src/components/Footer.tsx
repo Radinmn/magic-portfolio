@@ -1,6 +1,7 @@
-import { Row, IconButton, Text } from "@once-ui-system/core";
 import { person, social } from "@/resources";
+import { Column, Icon, IconButton, Row, Text } from "@once-ui-system/core";
 import styles from "./Footer.module.scss";
+import { TemplateCredit } from "./TemplateCredit";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -8,6 +9,7 @@ export const Footer = () => {
   return (
     <Row
       as="footer"
+      className={styles.footer}
       fillWidth
       paddingY="24"
       horizontal="center"
@@ -28,26 +30,29 @@ export const Footer = () => {
           align: "center",
         }}
       >
-        <Text variant="body-default-s" onBackground="neutral-weak">
-          © {currentYear} {person.name}
-        </Text>
+        <Column gap="4">
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            © {currentYear} {person.name}
+          </Text>
+          <Text variant="body-default-xs" onBackground="neutral-weak">
+            <TemplateCredit />
+          </Text>
+        </Column>
 
-<Row
-  gap="20"
-  vertical="center"
-  horizontal="center"
-  style={{ transform: "scale(2)", transformOrigin: "center" }}
->          {social.map(
+        <Row gap="16" vertical="center" horizontal="center">
+          {social.map(
             (item) =>
               item.link && (
                 <IconButton
                   key={item.name}
                   href={item.link}
-                  icon={item.icon}
                   tooltip={item.name}
-                  size="m"
+                  aria-label={item.name}
+                  size="l"
                   variant="ghost"
-                />
+                >
+                  <Icon name={item.icon} size="l" />
+                </IconButton>
               ),
           )}
         </Row>

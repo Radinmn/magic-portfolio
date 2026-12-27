@@ -1,7 +1,7 @@
 /* :root {
   /*
   /* Override default variables here */
-  /*
+/*
   --font-size-display-multiplier:   1;
   --font-size-heading-multiplier:   1;
   --font-size-body-multiplier:      1;
@@ -16,8 +16,8 @@
 
   /*
   /* Example setup for custom colors */
-  /* Generate at: https://once-ui.com/customize */
-  /*
+/* Generate at: https://once-ui.com/customize */
+/*
   --scheme-brand-100: #08002f;
   --scheme-brand-200:  #04025c;
   --scheme-brand-300:  #1f398e;
@@ -67,3 +67,18 @@
   --scheme-neutral-600-50: rgba(137,152,159,0.5);
   /*
 }*/
+
+/* Card colours for the Classic theme, so outlines and labels show in light mode too */
+:root {
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-fill: rgba(255, 255, 255, 0.025);
+  --chip-fill: rgba(255, 255, 255, 0.04);
+  --card-label: rgba(120, 170, 255, 0.9);
+}
+
+[data-theme="light"] {
+  --card-border: rgba(10, 30, 60, 0.12);
+  --card-fill: rgba(10, 30, 60, 0.025);
+  --chip-fill: rgba(10, 30, 60, 0.04);
+  --card-label: #1f5fbf;
+}

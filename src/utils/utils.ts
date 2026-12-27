@@ -69,6 +69,8 @@ function getMDXData(dir: string) {
 }
 
 export function getPosts(customPath = ["", "", "", ""]) {
-  const postsDir = path.join(process.cwd(), ...customPath);
+  // The .mdx files this reads are listed in next.config.mjs. Without the comment below, the build
+  // would pack the whole project, images included, into every page's server code.
+  const postsDir = path.join(/*turbopackIgnore: true*/ process.cwd(), ...customPath);
   return getMDXData(postsDir);
 }
