@@ -31,8 +31,8 @@ export default function PlayMutate() {
     >
       <p>
         The original is a wooden board with lights, motors and 3D printed pieces, made by a team of
-        five at York University. This version copies its layout tile by tile and follows its rule
-        booklet.
+        five at York University: Daniel Doris, Robin Tarnocai, Julia Scheerer, Radin Moayyedian and
+        Johnny Tahhan. This version copies its layout tile by tile and follows its rule booklet.
       </p>
       <p>
         A few things are different. The computer can play either side, shut doors open again after
