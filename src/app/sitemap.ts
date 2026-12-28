@@ -1,3 +1,4 @@
+import { games } from "@/components/games/list";
 import { baseURL, routes as routesConfig } from "@/resources";
 import { getPosts } from "@/utils/utils";
 
@@ -24,7 +25,11 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  const games = routesConfig["/work"] ? [{ url: `${baseURL}/play/duck-hunt` }] : [];
+  const gamePages = routesConfig["/play"]
+    ? games
+        .filter(({ href }) => href.startsWith("/"))
+        .map(({ href }) => ({ url: `${baseURL}${href}` }))
+    : [];
 
-  return [...routes, ...blogs, ...works, ...games];
+  return [...routes, ...blogs, ...works, ...gamePages];
 }

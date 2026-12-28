@@ -21,6 +21,7 @@ const routes: RoutesConfig = {
   "/": true,
   "/about": true,
   "/work": true,
+  "/play": true,
   // Still full of the template's sample posts and stock photos. Set to true once they are yours.
   "/blog": false,
   "/gallery": false,

@@ -1,0 +1,48 @@
+/** Every game on the Play page, in order. The first one gets the most room. */
+export const games = [
+  {
+    id: "tragic-traffic",
+    title: "Tragic Traffic",
+    text: "Weave between trucks and road works for as long as your nerve holds.",
+    details: "1 player, keyboard",
+    href: "/play/tragic-traffic",
+    cover: "/images/projects/tragic-traffic/cover.jpg",
+    alt: "A red sports car weaving through blue trucks on a coast road at sunset",
+  },
+  {
+    id: "duck-hunt",
+    title: "Duck Hunt",
+    text: "My VR game with a mouse in place of the headset. The dog still fetches.",
+    details: "1 player, mouse, 61 MB to load",
+    href: "/play/duck-hunt",
+    cover: "/images/projects/duck-hunt/cover.jpg",
+    alt: "Ducks flying over an autumn meadow, seen over the barrel of a shotgun",
+  },
+  {
+    id: "harmonic-hue",
+    title: "Harmonic Hue",
+    text: "Nine questions, answered by ear. Find out which decade your taste is from.",
+    details: "1 player, mouse and sound",
+    href: "/play/harmonic-hue",
+    cover: "/images/projects/harmonic-hue/cover.jpg",
+    alt: "The words Harmonic Hue written in thousands of coloured points of light",
+  },
+  {
+    id: "mutate",
+    title: "Mutate",
+    text: "Our light-up board game in 3D. Escape the reactor, or command what's inside it.",
+    details: "1 or 2 players, mouse",
+    href: "/play/mutate",
+    cover: "/images/projects/mutate/cover.jpg",
+    alt: "Four explorers facing orange mutants on a board of glowing hexagonal tiles",
+  },
+  {
+    id: "tweed",
+    title: "Tweed Grow To Win",
+    text: "Grow a garden, one task at a time. Made for Tweed and Bottlecap Media.",
+    details: "1 player, opens on its own site",
+    href: "https://roozbehmd.github.io/Tweed2/",
+    cover: "/images/projects/tw2.png",
+    alt: "The garden in Tweed Grow To Win",
+  },
+];

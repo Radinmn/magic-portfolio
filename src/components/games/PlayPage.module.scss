@@ -1,0 +1,225 @@
+.page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 40px) clamp(16px, 4.2vw, 72px) 72px;
+  color: var(--neutral-on-background-strong);
+  font-family: var(--font-body), sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: clamp(20px, 3vw, 40px);
+
+  h1 {
+    margin: 0;
+    font-family: var(--pt-display, var(--font-heading)), sans-serif;
+    font-size: clamp(4rem, 13vw, 11rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.82;
+  }
+
+  p {
+    max-width: 42ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+}
+
+.install {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 20px;
+  border: 2px solid currentcolor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--neutral-on-background-strong);
+    color: var(--page-background);
+  }
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The colours come from each game. */
+.game {
+  --paper: #2a3038;
+  --ink: #fff;
+
+  > a {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 18px;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 4px solid var(--neutral-on-background-strong);
+      outline-offset: 4px;
+    }
+  }
+
+  &[data-game="tragic-traffic"] {
+    --paper: #0b6b43;
+  }
+
+  &[data-game="duck-hunt"] {
+    --paper: #f2915f;
+    --ink: #2b1038;
+  }
+
+  &[data-game="harmonic-hue"] {
+    --paper: #0b0a12;
+    --ink: #f4c06f;
+  }
+
+  &[data-game="mutate"] {
+    --paper: #ff9a3d;
+    --ink: #14100c;
+  }
+
+  &[data-game="tweed"] {
+    --paper: #79aaf2;
+    --ink: #1b1550;
+  }
+
+  /* The first and last games fill the whole width. */
+  &:is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+
+    > a {
+      flex-direction: row;
+    }
+
+    .cover {
+      flex: 2;
+    }
+
+    .words {
+      flex: 1;
+      justify-content: center;
+      padding: clamp(20px, 3vw, 48px);
+    }
+  }
+
+  &:last-child > a {
+    flex-direction: row-reverse;
+  }
+
+  &:last-child .cover {
+    flex: 1;
+  }
+}
+
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+
+  img {
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  a:hover & img {
+    transform: scale(1.05);
+  }
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  container-type: inline-size;
+  padding: 20px 24px 24px;
+}
+
+.name {
+  font-size: clamp(2.2rem, 13cqw, 4.4rem);
+  line-height: 0.98;
+
+  /* Wide enough to nearly fill its side of the first game */
+  .game:first-child & {
+    font-size: clamp(2.8rem, 30cqw, 8rem);
+    line-height: 0.86;
+  }
+
+  .game[data-game="tweed"] & {
+    font-family: var(--pt-display, var(--font-heading)), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .game[data-game="duck-hunt"] & {
+    font-size: clamp(2.8rem, 17cqw, 5.4rem);
+    line-height: 0.8;
+    padding-top: 0.12em;
+  }
+}
+
+.text {
+  max-width: 40ch;
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+
+.details {
+  margin-top: 6px;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .games {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game:is(:first-child, :last-child) > a {
+    flex-direction: column;
+  }
+
+  .game:is(:first-child, :last-child) .words {
+    padding: 20px 24px 24px;
+  }
+
+  .game:is(:first-child, :last-child) .cover {
+    flex: none;
+  }
+
+  .game:first-child .name {
+    font-size: clamp(2.8rem, 15cqw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover img {
+    transition: none;
+  }
+
+  a:hover .cover img {
+    transform: none;
+  }
+}

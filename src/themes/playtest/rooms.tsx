@@ -4,6 +4,7 @@ import { DuckToy } from "./toys/DuckToy";
 import { GrowToy } from "./toys/GrowToy";
 import { HueToy } from "./toys/HueToy";
 import { MutateToy } from "./toys/MutateToy";
+import { TrafficToy } from "./toys/TrafficToy";
 
 type Room = {
   /** What it is, in two words */
@@ -29,8 +30,7 @@ const rooms: Record<string, Room> = {
   },
   harmonichue: {
     kind: "Web experience",
-    cover: 1,
-    wholeCover: true,
+    cover: 0,
     Toy: HueToy,
     colors: { bg: "#0b0a12", ink: "#f1eeff", button: "#f0b04f", buttonInk: "#1d1204" },
   },
@@ -45,6 +45,12 @@ const rooms: Record<string, Room> = {
     cover: 0,
     Toy: MutateToy,
     colors: { bg: "#4a2c20", ink: "#f7ece1", button: "#f2952b", buttonInk: "#27130a" },
+  },
+  "tragic-traffic": {
+    kind: "Driving game",
+    cover: 0,
+    Toy: TrafficToy,
+    colors: { bg: "#0b6b43", ink: "#ffffff", button: "#ffc629", buttonInk: "#171200" },
   },
 };
 

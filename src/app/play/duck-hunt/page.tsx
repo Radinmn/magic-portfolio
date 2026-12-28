@@ -1,8 +1,7 @@
 import { DuckHunt } from "@/components/duck-hunt/DuckHunt";
+import { GamePage } from "@/components/games/GamePage";
 import { pageMetadata } from "@/utils/metadata";
 import { requireRoute } from "@/utils/requireRoute";
-import Link from "next/link";
-import styles from "./page.module.scss";
 
 export const metadata = pageMetadata({
   title: "Play Duck Hunt",
@@ -23,38 +22,20 @@ const controls = [
 ];
 
 export default function PlayDuckHunt() {
-  requireRoute("/work");
+  requireRoute("/play");
 
   return (
-    <div className={styles.page}>
-      <DuckHunt />
-
-      <div className={styles.below}>
-        <section>
-          <h2>Controls</h2>
-          <dl className={styles.controls}>
-            {controls.map(({ action, keys }) => (
-              <div key={action}>
-                <dt>{action}</dt>
-                <dd>{keys}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-        <section>
-          <h2>How it differs from VR</h2>
-          <p>
-            It's the same Unity project: the same meadow, dog, ducks, weapons and scoring. In the
-            headset you pump the shotgun, load every shell and draw every arrow by hand. Here the
-            game does that for you, so all you have to do is aim.
-          </p>
-          <p>
-            <Link href="/work/duck-hunt-vr" className={`button ${styles.link}`}>
-              See how I made it
-            </Link>
-          </p>
-        </section>
-      </div>
-    </div>
+    <GamePage
+      game={<DuckHunt />}
+      controls={controls}
+      title="How it differs from VR"
+      project="/work/duck-hunt-vr"
+    >
+      <p>
+        It's the same Unity project: the same meadow, dog, ducks, weapons and scoring. In the
+        headset you pump the shotgun, load every shell and draw every arrow by hand. Here the game
+        does that for you, so all you have to do is aim.
+      </p>
+    </GamePage>
   );
 }

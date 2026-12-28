@@ -57,7 +57,7 @@ export function RoomSection({ project, flipped = false, ownPage = false }: RoomS
             )}
             {link && (
               <ThemeLink href={link} className={ownPage ? styles.primary : styles.secondary}>
-                Play the real one
+                Play the full version
               </ThemeLink>
             )}
           </div>

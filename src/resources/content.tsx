@@ -1,4 +1,4 @@
-import type { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import type { About, BasePageConfig, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -145,7 +145,7 @@ const about: About = {
         company: "York University",
         timeframe: "Jan 2025 – Apr 2025",
         role: "Interactive Web Developer — Harmonic Hue",
-        link: "https://editor.p5js.org/Radinm/full/glotI8Lcx",
+        link: "/play/harmonic-hue",
         achievements: [
           "Built an interactive web application using JavaScript, HTML, CSS, and p5.js to generate personalized music-based experiences.",
           "Designed a multi-step interface with animation, real-time feedback, and dynamic content to improve engagement and usability.",
@@ -164,7 +164,7 @@ const about: About = {
         company: "York University",
         timeframe: "Sep 2025 – Mar 2026",
         role: "Interactive Systems Developer — Mutate",
-        link: "",
+        link: "/play/mutate",
         achievements: [
           "Developed a hybrid board game that combined physical gameplay with digital system responses using Arduino, sensors, and embedded components.",
           "Integrated hall-effect sensors, servo motors, and LEDs to create responsive, real-time interactions between players and the game board.",
@@ -285,6 +285,13 @@ const work: Work = {
   description: `Selected digital media, interactive, and development projects by ${person.name}.`,
 };
 
+const play: BasePageConfig = {
+  path: "/play",
+  label: "Play",
+  title: `Play – ${person.name}`,
+  description: "Five games that run right here in the browser. They're best on a computer, with the sound on.",
+};
+
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
@@ -334,4 +341,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { person, social, newsletter, home, about, blog, work, play, gallery };
