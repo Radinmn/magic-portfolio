@@ -7,6 +7,7 @@ const person: Person = {
   name: "Radin Moayyedian",
   role: "Digital Media Developer",
   avatar: "/images/avatar.jpg",
+  portrait: "/images/portrait.jpg",
   email: "radinmoayyedian@gmail.com",
   location: "America/Toronto",
   displayLocation: "Toronto, Canada",

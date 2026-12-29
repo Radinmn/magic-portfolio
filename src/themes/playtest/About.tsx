@@ -35,7 +35,7 @@ export function About() {
         </div>
         <div className={styles.portrait}>
           <Image
-            src={person.avatar}
+            src={person.portrait || person.avatar}
             alt={person.name}
             fill
             priority

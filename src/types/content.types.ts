@@ -21,6 +21,8 @@ export type Person = {
   role: string;
   /** Path to avatar image */
   avatar: string;
+  /** Path to a larger 4:5 photo. Falls back to the avatar */
+  portrait?: string;
   /** Email address */
   email: string;
   /** IANA time zone location */

@@ -62,7 +62,7 @@ export function Home() {
       <section className={styles.about}>
         <div className={styles.portrait}>
           <Image
-            src={person.avatar}
+            src={person.portrait || person.avatar}
             alt={person.name}
             fill
             sizes="(max-width: 768px) 100vw, 40vw"
